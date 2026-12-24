@@ -1,5 +1,20 @@
+const { securityHeaders } = require("./lib/security-headers");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [
+      {
+        source: "/",
+        headers: securityHeaders,
+      },
+      {
+        source: "/:path*",
+        headers: securityHeaders,
+      },
+    ];
+  },
   experimental: {
     browserDebugInfoInTerminal: true,
   },
